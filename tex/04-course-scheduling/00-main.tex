@@ -129,27 +129,50 @@ courses are offered and the number of units of courses.
 Well, that's a lot of information! Let's open a python shell and see them in
 action:
 \begin{lstlisting}
-import util
-# load bulletin
-bulletin = util.CourseBulletin('courses.json')
-# retrieve information of CS221
-cs221 = bulletin.courses['CS221']
-print(cs221)
-# look at various properties of the course
-print(cs221.cid)
-print(cs221.minUnits)
-print(cs221.maxUnits)
-print(cs221.prereqs)  # the prerequisites
-print(cs221.is_offered_in('Aut2018'))
-print(cs221.is_offered_in('Win2019'))
-
-# load profile from profile_example.txt
-profile = util.Profile(bulletin, 'profile_example.txt')
-# see what it's about
-profile.print_info()
-# iterate over the requests and print out the properties
-for request in profile.requests:
-    print(request.cids, request.quarters, request.prereqs, request.weight)
+(XCS221) $ python
+Python 3.6.9
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import util
+>>> # load bulletin
+...
+>>> bulletin = util.CourseBulletin(`courses.json')
+>>> # retrieve information of CS221
+...
+>>> cs221 = bulletin.courses[`CS221']
+>>> print(cs221)
+(look at various properties of the course)
+>>> print(cs221.cid)
+CS221
+>>> print(cs221.minUnits)
+3
+>>> print(cs221.maxUnits)
+4
+>>> print(cs221.prereqs)  # the prerequisites
+[`CS107', `CS103', `CS106X', `CS106B']
+>>> print(cs221.is_offered_in(`Aut2018'))
+True
+>>> print(cs221.is_offered_in(`Win2019'))
+False
+>>> # load profile from profile_example.txt
+...
+>>> profile = util.Profile(bulletin, `profile_example.txt')
+>>> # see what it's about
+...
+>>> profile.print_info()
+Units: 3-9
+Quarter: [`Aut2017', `Win2018']
+Taken: {'CS229'}
+Requests:
+  Request{[`CS228'] [`Aut2017'] [] 1}
+  Request{[`CS229T'] [] [`CS228'] 2.0}
+>>> # iterate over the requests and print out the properties
+...
+>>> for request in profile.requests:
+...   print(request.cids, request.quarters, request.prereqs, request.weight)
+...
+[`CS228'] [`Aut2017'] [] 1
+[`CS229T'] [] [`CS228'] 2.0
+>>> exit()
 \end{lstlisting}
 
 {\bf Solving the CSP.}
