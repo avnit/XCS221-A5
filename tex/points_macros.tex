@@ -1,0 +1,20 @@
+% DO NOT MAKE EDITS TO THIS FILE
+% POINT VALUES ARE ASSIGNED IN src/points.json
+\usepackage{xstring}
+\newcommand{\points}[1]{
+  \IfEqCase{#1}{
+    {0a}{\textbf{[3 points (Written)]}}
+    {0b}{\textbf{[3 points (Written)]}}
+    {0c}{\textbf{[1 point (Coding)]}}
+    {1a}{\textbf{[3 points (Coding)]}}
+    {1b}{\textbf{[3 points (Coding)]}}
+    {1c}{\textbf{[6 points (Coding)]}}
+    {2a}{\textbf{[3 points (Written)]}}
+    {2b}{\textbf{[4 points (Coding)]}}
+    {3a}{\textbf{[4 points (Coding)]}}
+    {3b}{\textbf{[7 points (Coding)]}}
+    {3c}{\textbf{[1 point (Written)]}}
+  }[\PackageError{points}{Cannot assign point value to unknown question: #1}{}]
+}
+% DO NOT MAKE EDITS TO THIS FILE
+% POINT VALUES ARE ASSIGNED IN src/points.json
