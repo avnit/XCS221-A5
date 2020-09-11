@@ -13,3 +13,8 @@ $n$ constraints. {\em For this problem only}, you can use $n$-ary constraints.
 Describe your CSP precisely and concisely. You need to specify the variables
 with their domain, and the constraints with their scope and expression. Make
 sure to include $T_j$ in your answer.
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% 📝_0a(.*?)% 📝_0a', f.read(), re.DOTALL)).group(1))
+🐍

@@ -24,3 +24,8 @@ where $X_1,X_2,X_3 \in \{0,1\}$ and $t_1, t_2$ are
   $X_1,X_3,X_2$ and AC-3. How many times will Backtrack be called to get all
   consistent assignments? Draw the call stack for |backtrack()|.
 \end{enumerate}
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% 📝_0b(.*?)% 📝_0b', f.read(), re.DOTALL)).group(1))
+🐍

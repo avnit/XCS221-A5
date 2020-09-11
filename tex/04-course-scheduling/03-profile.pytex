@@ -11,3 +11,8 @@ computation. Does it produce a reasonable course schedule? Please include your
 |profile.txt| and the best schedule in your writeup; we're curious how it worked
 out for you! Please include your schedule and the profile in the PDF, otherwise
 you will not receive credit. 
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% 📝_3c(.*?)% 📝_3c', f.read(), re.DOTALL)).group(1))
+🐍
