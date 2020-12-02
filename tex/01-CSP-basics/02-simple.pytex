@@ -27,5 +27,5 @@ where $X_1,X_2,X_3 \in \{0,1\}$ and $t_1, t_2$ are
 
 🐍
 import re
-with open('submission.tex') as f: print((re.search(r'% 📝_0b(.*?)% 📝_0b', f.read(), re.DOTALL)).group(1))
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_0b(.*?)% <SCPD_SUBMISSION_TAG>_0b', f.read(), re.DOTALL)).group(1))
 🐍

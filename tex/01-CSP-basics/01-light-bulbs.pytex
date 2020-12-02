@@ -16,5 +16,5 @@ sure to include $T_j$ in your answer.
 
 🐍
 import re
-with open('submission.tex') as f: print((re.search(r'% 📝_0a(.*?)% 📝_0a', f.read(), re.DOTALL)).group(1))
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_0a(.*?)% <SCPD_SUBMISSION_TAG>_0a', f.read(), re.DOTALL)).group(1))
 🐍
