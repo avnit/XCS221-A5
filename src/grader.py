@@ -277,20 +277,6 @@ class Test_3a(GradedTestCase):
     # Verify correctness.
     # BEGIN_HIDE
     # END_HIDE
-
-  @graded(timeout=3, is_hidden=True)
-  def test_2(self):
-    """3a-2-hidden:  Test add_quarter_constraints with no quarter specified"""
-    profile = util.Profile(bulletin, 'profile3a2.txt')
-    cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
-    csp = cspConstructor.get_basic_csp()
-    cspConstructor.add_quarter_constraints(csp)
-    alg = submission.BacktrackingSearch()
-    alg.solve(csp)
-
-    # Verify correctness.
-    # BEGIN_HIDE
-    # END_HIDE
 class Test_3b(GradedTestCase):
   @graded(timeout=7)
   def test_0(self):
