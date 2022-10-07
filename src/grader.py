@@ -149,109 +149,11 @@ class Test_1b(GradedTestCase):
     mcvSolver.solve(util.create_map_coloring_csp(), mcv = True)
     # BEGIN_HIDE
     # END_HIDE
-class Test_1c(GradedTestCase):
-  @graded(timeout=1)
-  def test_0(self):
-    """1c-0-basic:  Basic test for AC-3 with n-queens CSP"""
-    acSolver = submission.BacktrackingSearch()
-    acSolver.solve(submission.create_nqueens_csp(8), ac3 = True)
-    self.assertEqual(1.0, acSolver.optimalWeight)
-    self.assertEqual(92, acSolver.numOptimalAssignments)
-    self.assertEqual(769, acSolver.numOperations)
-
-  @graded(timeout=1, is_hidden=True)
-  def test_1(self):
-    """1c-1-hidden:  Test AC-3 for map coloring CSP"""
-    acSolver = submission.BacktrackingSearch()
-    acSolver.solve(util.create_map_coloring_csp(), ac3 = True)
-    # BEGIN_HIDE
-    # END_HIDE
-
-  @graded(timeout=1, is_hidden=True)
-  def test_2(self):
-    """1c-2-hidden:  Test MCV+AC-3 for n-queens CSP with n=8"""
-    acSolver = submission.BacktrackingSearch()
-    nqueens_csp = self.run_with_solution_if_possible(submission, lambda sub_or_sol: sub_or_sol.create_nqueens_csp(8))
-    acSolver.solve(nqueens_csp, mcv=True, ac3=True)
-    # BEGIN_HIDE
-    # END_HIDE
-
-  @graded(timeout=1, is_hidden=True)
-  def test_3(self):
-    """1c-3-hidden:  Test MCV+AC-3 for n-queens CSP with n=7"""
-    acSolver = submission.BacktrackingSearch()
-    nqueens_csp = self.run_with_solution_if_possible(submission, lambda sub_or_sol: sub_or_sol.create_nqueens_csp(7))
-    acSolver.solve(nqueens_csp, mcv=True, ac3=True)
-    # BEGIN_HIDE
-    # END_HIDE
-
-  @graded(timeout=1, is_hidden=True)
-  def test_4(self):
-    """1c-4-hidden:  Test MCV+AC-3 for map coloring CSP"""
-    acSolver = submission.BacktrackingSearch()
-    acSolver.solve(util.create_map_coloring_csp(), mcv = True, ac3 = True)
-    # BEGIN_HIDE
-    # END_HIDE
-class Test_2b(GradedTestCase):
-  @graded(timeout=1)
-  def test_0(self):
-    """2b-0-basic:  Basic test for get_sum_variable"""
-    csp = util.CSP()
-    csp.add_variable('A', [0, 1, 2, 3])
-    csp.add_variable('B', [0, 6, 7])
-    csp.add_variable('C', [0, 5])
-
-    sumVar = submission.get_sum_variable(csp, 'sum-up-to-15', ['A', 'B', 'C'], 15)
-    csp.add_unary_factor(sumVar, lambda n: n in [12, 13])
-    sumSolver = submission.BacktrackingSearch()
-    sumSolver.solve(csp)
-    self.assertEqual(4, sumSolver.numOptimalAssignments)
-
-    csp.add_unary_factor(sumVar, lambda n: n == 12)
-    sumSolver = submission.BacktrackingSearch()
-    sumSolver.solve(csp)
-    self.assertEqual(2, sumSolver.numOptimalAssignments)
-
-  @graded(timeout=1, is_hidden=True)
-  def test_1(self):
-    """2b-1-hidden:  Test get_sum_variable with empty list of variables."""
-    csp = util.CSP()
-    sumVar = submission.get_sum_variable(csp, 'zero', [], 15)
-    sumSolver = submission.BacktrackingSearch()
-    sumSolver.solve(csp)
-    # BEGIN_HIDE
-    # END_HIDE
-
-    csp.add_unary_factor(sumVar, lambda n: n > 0)
-    sumSolver = submission.BacktrackingSearch()
-    sumSolver.solve(csp)
-    # BEGIN_HIDE
-    # END_HIDE
-
-  @graded(timeout=1, is_hidden=True)
-  def test_2(self):
-    """2b-2-hidden:  Test get_sum_variable with different variables."""
-    csp = util.CSP()
-    csp.add_variable('A', [0, 1, 2])
-    csp.add_variable('B', [0, 1, 2])
-    csp.add_variable('C', [0, 1, 2])
-
-    sumVar = submission.get_sum_variable(csp, 'sum-up-to-7', ['A', 'B', 'C'], 7)
-    sumSolver = submission.BacktrackingSearch()
-    sumSolver.solve(csp)
-    # BEGIN_HIDE
-    # END_HIDE
-
-    csp.add_unary_factor(sumVar, lambda n: n == 6)
-    sumSolver = submission.BacktrackingSearch()
-    sumSolver.solve(csp)
-    # BEGIN_HIDE
-    # END_HIDE
-class Test_3a(GradedTestCase):
+class Test_2a(GradedTestCase):
   @graded(timeout=4)
   def test_0(self):
-    """3a-0-basic:  Basic test for add_quarter_constraints"""
-    profile = util.Profile(bulletin, 'profile3a.txt')
+    """2a-0-basic:  Basic test for add_quarter_constraints"""
+    profile = util.Profile(bulletin, 'profile2a.txt')
     cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
     csp = cspConstructor.get_basic_csp()
     cspConstructor.add_quarter_constraints(csp)
@@ -267,8 +169,8 @@ class Test_3a(GradedTestCase):
 
   @graded(timeout=3, is_hidden=True)
   def test_1(self):
-    """3a-1-hidden:  Test add_quarter_constraints with different profiles."""
-    profile = util.Profile(bulletin, 'profile3a1.txt')
+    """2a-1-hidden:  Test add_quarter_constraints with different profiles."""
+    profile = util.Profile(bulletin, 'profile2a1.txt')
     cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
     csp = cspConstructor.get_basic_csp()
     cspConstructor.add_quarter_constraints(csp)
@@ -277,11 +179,11 @@ class Test_3a(GradedTestCase):
     # Verify correctness.
     # BEGIN_HIDE
     # END_HIDE
-class Test_3b(GradedTestCase):
+class Test_2b(GradedTestCase):
   @graded(timeout=7)
   def test_0(self):
-    """3b-0-basic:  Basic test for add_unit_constraints"""
-    profile = util.Profile(bulletin, 'profile3b.txt')
+    """2b-0-basic:  Basic test for add_unit_constraints"""
+    profile = util.Profile(bulletin, 'profile2b.txt')
     cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
     csp = cspConstructor.get_basic_csp()
     cspConstructor.add_unit_constraints(csp)
@@ -296,8 +198,8 @@ class Test_3b(GradedTestCase):
 
   @graded(timeout=3, is_hidden=True)
   def test_1(self):
-    """3b-1-hidden:  Test add_unit_constraints with different profiles"""
-    profile = util.Profile(bulletin, 'profile3b1.txt')
+    """2b-1-hidden:  Test add_unit_constraints with different profiles"""
+    profile = util.Profile(bulletin, 'profile2b1.txt')
     cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
     csp = cspConstructor.get_basic_csp()
     cspConstructor.add_unit_constraints(csp)
@@ -310,8 +212,8 @@ class Test_3b(GradedTestCase):
 
   @graded(timeout=4, is_hidden=True)
   def test_2(self):
-    """3b-2-hidden:  Test unsatisfiable scheduling"""
-    profile = util.Profile(bulletin, 'profile3b2.txt')
+    """2b-2-hidden:  Test unsatisfiable scheduling"""
+    profile = util.Profile(bulletin, 'profile2b2.txt')
     cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
     csp = cspConstructor.get_basic_csp()
     cspConstructor.add_all_additional_constraints(csp)
@@ -323,8 +225,8 @@ class Test_3b(GradedTestCase):
 
   @graded(timeout=25, is_hidden=True)
   def test_3(self):
-    """3b-3-hidden:  Test MVC+AC-3+all additional constraints"""
-    profile = util.Profile(bulletin, 'profile3b3.txt')
+    """2b-3-hidden:  Test MVC+AC-3+all additional constraints"""
+    profile = util.Profile(bulletin, 'profile2b3.txt')
     cspConstructor = submission.SchedulingCSPConstructor(bulletin, copy.deepcopy(profile))
     csp = cspConstructor.get_basic_csp()
     cspConstructor.add_all_additional_constraints(csp)

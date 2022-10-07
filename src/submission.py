@@ -242,27 +242,25 @@ class BacktrackingSearch():
 
         @param var: The variable whose value has just been set.
         """
-        # Problem 1c
-        # Hint: How to get variables neighboring variable |var|?
-        # => for var2 in self.csp.get_neighbor_vars(var):
-        #       # use var2
-        #
-        # Hint: How to check if a value or two values are inconsistent?
-        # - For unary factors
-        #   => self.csp.unaryFactors[var1][val1] == 0
-        #
-        # - For binary factors
-        #   => self.csp.binaryFactors[var1][var2][val1][val2] == 0
-        #   (self.csp.binaryFactors[var1][var2] returns a nested dict of all assignments)
-        # Hint: Be careful when removing values from lists - trace through
-        #       your solution to make sure it behaves as expected.
-        pass
-        # ### START CODE HERE ###
-        # ### END CODE HERE ###
+        def remove_inconsistent_values(var1, var2):
+            removed = False
+            # the binary factor must exist because we add var1 from var2's neighbor
+            factor = self.csp.binaryFactors[var1][var2]
+            for val1 in list(self.domains[var1]):
+                # Note: in our implementation, it's actually unnecessary to check unary factors,
+                #       because in get_delta_weight() unary factors are always checked.
+                if (self.csp.unaryFactors[var1] and self.csp.unaryFactors[var1][val1] == 0) or \
+                    all(factor[val1][val2] == 0 for val2 in self.domains[var2]):
+                    self.domains[var1].remove(val1)
+                    removed = True
+            return removed
 
-
-############################################################
-# Problem 2b
+        queue = [(var2, var) for var2 in self.csp.get_neighbor_vars(var)]
+        while len(queue) > 0:
+            var1, var2 = queue.pop(0)
+            if remove_inconsistent_values(var1, var2):
+                for var3 in self.csp.get_neighbor_vars(var1):
+                    queue.append((var3, var1))
 
 def get_sum_variable(csp, name, variables, maxSum):
     """
@@ -292,7 +290,7 @@ def get_sum_variable(csp, name, variables, maxSum):
 get_or_variable = util.get_or_variable
 
 ############################################################
-# Problem 3
+# Problem 2
 
 # A class providing methods to generate CSP that can solve the course scheduling
 # problem.
@@ -375,7 +373,7 @@ class SchedulingCSPConstructor():
 
         @param csp: The CSP where the additional constraints will be added to.
         """
-        # Problem 3a
+        # Problem 2a
         #Hint: If a request doesn't specify the quarter(s), do nothing.
         pass
         # ### START CODE HERE ###
@@ -445,7 +443,7 @@ class SchedulingCSPConstructor():
 
         @param csp: The CSP where the additional constraints will be added to.
         """
-        # Problem 3b
+        # Problem 2b
         # Hint 1: read the documentation above carefully
         # Hint 2: you must ensure that the sum of units per quarter for your schedule
         #         are within the min and max threshold inclusive
