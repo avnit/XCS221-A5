@@ -443,7 +443,7 @@ class SchedulingCSPConstructor():
 
         @param csp: The CSP where the additional constraints will be added to.
         """
-        # Problem 2b
+        # Problem 2c
         # Hint 1: read the documentation above carefully
         # Hint 2: you must ensure that the sum of units per quarter for your schedule
         #         are within the min and max threshold inclusive
