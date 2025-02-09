@@ -187,8 +187,6 @@ class BacktrackingSearch():
                     del assignment[var]
         else:
             # Arc consistency check is enabled.
-            # Problem 1c: skeleton code for AC-3
-            # You need to implement arc_consistency_check().
             for val in ordered_values:
                 deltaWeight = self.get_delta_weight(assignment, var, val)
                 if deltaWeight > 0:
