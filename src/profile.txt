@@ -1,0 +1,22 @@
+minUnits 3
+maxUnits 12
+
+register Aut2025
+register Win2026
+register Spr2026
+
+taken CS107
+taken CS109
+taken CS161
+taken CS103
+taken CS145
+taken CS246
+taken CS106A
+
+# Courses that I'm requesting
+request CS221 weight 10
+request CS229 weight 5
+request CS228 weight 20
+request CS147
+request CS247
+request CS204

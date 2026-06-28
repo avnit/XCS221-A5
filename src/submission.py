@@ -12,6 +12,10 @@ def create_chain_csp(n):
     csp = util.CSP()
     # Problem 0c
     # ### START CODE HERE ###
+    for i in range(1, n + 1):
+        csp.add_variable('x%d' % i, domain)
+    for i in range(1, n):
+        csp.add_binary_factor('x%d' % i, 'x%d' % (i + 1), lambda v1, v2: v1 != v2)
     # ### END CODE HERE ###
     return csp
 
@@ -32,6 +36,18 @@ def create_nqueens_csp(n = 8):
     csp = util.CSP()
     # Problem 1a
     # ### START CODE HERE ###
+    variables = ['Q%d' % i for i in range(n)]
+    domain = list(range(n))
+    for var in variables:
+        csp.add_variable(var, domain)
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            var1 = 'Q%d' % i
+            var2 = 'Q%d' % j
+            # Add a constraint that no two queens can be on the same row or diagonal.
+            # We use i=i and j=j to capture the loop variables' values in the lambda.
+            csp.add_binary_factor(var1, var2, lambda r1, r2, i=i, j=j: r1 != r2 and abs(i - j) != abs(r1 - r2))
     # ### END CODE HERE ###
     return csp
 
@@ -229,8 +245,21 @@ class BacktrackingSearch():
             # Hint: get_delta_weight gives the change in weights given a partial
             #       assignment, a variable, and a proposed value to this variable
             # Hint: for ties, choose the variable with lowest index in self.csp.variables
-            pass
             # ### START CODE HERE ###
+            min_count = float('inf')
+            mcv_var = None
+            for var in self.csp.variables:
+                if var not in assignment:
+                    # Count the number of consistent values for this variable
+                    count = 0
+                    for val in self.domains[var]:
+                        if self.get_delta_weight(assignment, var, val) > 0:
+                            count += 1
+                    # If this variable is more constrained, select it
+                    if count < min_count:
+                        min_count = count
+                        mcv_var = var
+            return mcv_var
             # ### END CODE HERE ###
 
     def arc_consistency_check(self, var):
@@ -280,8 +309,40 @@ def get_sum_variable(csp, name, variables, maxSum):
         [0, maxSum] such that it's consistent with an assignment of |n|
         iff the assignment of |variables| sums to |n|.
     """
-    pass
     # ### START CODE HERE ###
+    prev_sum_var = ('sum', name, -1)
+    csp.add_variable(prev_sum_var, [0])
+
+    for i, var in enumerate(variables):
+        # Create a new variable for the cumulative sum up to the i-th variable
+        current_sum_var = ('sum', name, i)
+        csp.add_variable(current_sum_var, range(maxSum + 1))
+
+        # We need to enforce: current_sum_var = prev_sum_var + var
+        # This is a ternary constraint, so we decompose it using a hidden variable
+        # that represents the pair of values from prev_sum_var and var.
+        
+        # Define the joint variable and its domain
+        joint_var = ('joint', name, i)
+        domain_prev_sum = csp.values[prev_sum_var]
+        domain_var = csp.values[var]
+        
+        joint_domain = []
+        for s_prev in domain_prev_sum:
+            for v in domain_var:
+                if s_prev + v <= maxSum:
+                    joint_domain.append((s_prev, v))
+        
+        csp.add_variable(joint_var, joint_domain)
+
+        # Add binary factors to link the three variables to the joint variable
+        csp.add_binary_factor(prev_sum_var, joint_var, lambda s_prev, pair: s_prev == pair[0])
+        csp.add_binary_factor(var, joint_var, lambda v, pair: v == pair[1])
+        csp.add_binary_factor(current_sum_var, joint_var, lambda s_curr, pair: s_curr == pair[0] + pair[1])
+
+        prev_sum_var = current_sum_var
+    
+    return prev_sum_var
     # ### END CODE HERE ###
 
 # importing get_or_variable helper function from util
@@ -373,8 +434,13 @@ class SchedulingCSPConstructor():
         """
         # Problem 2a
         #Hint: If a request doesn't specify the quarter(s), do nothing.
-        pass
         # ### START CODE HERE ###
+        for request in self.profile.requests:
+            if request.quarters:
+                for quarter in self.profile.quarters:
+                    if quarter not in request.quarters:
+                        # Forbid taking this course in this quarter
+                        csp.add_unary_factor((request, quarter), lambda cid: cid is None)
         # ### END CODE HERE ###
 
     def add_request_weights(self, csp):
@@ -451,8 +517,41 @@ class SchedulingCSPConstructor():
         #         add_prereq_constraints do
         # Hint 5: don't worry about quarter constraints in each Request as they'll
         #         be enforced by the constraints added by add_quarter_constraints
-        pass
         # ### START CODE HERE ###
+        for quarter in self.profile.quarters:
+            unit_variables_for_quarter = []
+            for req in self.profile.requests:
+                for cid in req.cids:
+                    # Create a variable for the number of units of a course in a quarter.
+                    unit_var = (cid, quarter)
+                    course = self.bulletin.courses[cid]
+                    # Domain is 0 (not taken) or the allowed range of units for the course.
+                    unit_domain = [0] + list(range(course.minUnits, course.maxUnits + 1))
+                    
+                    if unit_var not in csp.variables:
+                        csp.add_variable(unit_var, unit_domain)
+                        unit_variables_for_quarter.append(unit_var)
+
+                    # Add constraint to link the course selection with its unit value.
+                    req_var = (req, quarter)
+                    
+                    # Define the factor function. The default cid=cid is crucial to capture the correct course ID.
+                    def factor(req_val, unit_val, cid=cid):
+                        if req_val == cid:
+                            # If this course is taken, units must be > 0.
+                            return unit_val > 0
+                        else:
+                            # If another course or no course is taken, units must be 0.
+                            return unit_val == 0
+
+                    csp.add_binary_factor(req_var, unit_var, factor)
+
+            # Sum the units for the quarter and check against profile limits.
+            # Using profile.maxUnits is a safe upper bound for the sum.
+            sum_var = get_sum_variable(csp, ('sum_units', quarter), unit_variables_for_quarter, self.profile.maxUnits)
+            
+            # Add a unary factor to ensure the total units are within the allowed range.
+            csp.add_unary_factor(sum_var, lambda total_units: self.profile.minUnits <= total_units <= self.profile.maxUnits)
         # ### END CODE HERE ###
 
     def add_all_additional_constraints(self, csp):
